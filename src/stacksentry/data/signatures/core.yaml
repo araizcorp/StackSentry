@@ -1,0 +1,425 @@
+signatures:
+  - name: Apache HTTP Server
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Apache/(?P<version>[0-9.]+)'
+        weight: 75
+      - source: headers
+        key: server
+        pattern: 'Apache(?:/[0-9.]+)?(?:\s*\([^)]*\))?'
+        weight: 25
+  - name: Ubuntu Linux
+    category: Operating system hint
+    rules:
+      - source: headers
+        key: server
+        pattern: '\(Ubuntu\)'
+        weight: 60
+  - name: nginx
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'nginx(?:/(?P<version>[0-9.]+))?'
+        weight: 65
+  - name: Microsoft IIS
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Microsoft-IIS(?:/(?P<version>[0-9.]+))?'
+        weight: 70
+      - source: headers
+        key: x-powered-by
+        pattern: 'ASP\.NET'
+        weight: 25
+  - name: ASP.NET
+    category: Web framework
+    rules:
+      - source: headers
+        key: x-aspnet-version
+        pattern: '(?P<version>[0-9.]+)'
+        weight: 70
+      - source: headers
+        key: x-powered-by
+        pattern: 'ASP\.NET'
+        weight: 40
+      - source: cookies
+        key: ASP.NET_SessionId
+        pattern: '.+'
+        weight: 35
+  - name: WordPress
+    category: CMS
+    rules:
+      - source: html
+        key: html
+        pattern: 'content=["\x27]WordPress\s*(?P<version>[0-9.]+)?'
+        weight: 65
+      - source: html
+        key: html
+        pattern: '/wp-(?:content|includes)/'
+        weight: 40
+  - name: jQuery
+    category: JavaScript library
+    rules:
+      - source: scripts
+        key: '*'
+        pattern: '(?:jquery[/.-])(?P<version>[0-9]+\.[0-9]+(?:\.[0-9]+)?)'
+        weight: 70
+      - source: scripts
+        key: '*'
+        pattern: 'jquery(?:[-.]min)?\.js|jquery/'
+        weight: 30
+  - name: Bootstrap
+    category: CSS/JavaScript framework
+    rules:
+      - source: html
+        key: html
+        pattern: 'bootstrap(?:[/.-])(?P<version>[0-9]+\.[0-9]+(?:\.[0-9]+)?)'
+        weight: 70
+      - source: html
+        key: html
+        pattern: 'bootstrap(?:\.min)?\.(?:css|js)'
+        weight: 30
+  - name: Modernizr
+    category: JavaScript library
+    rules:
+      - source: scripts
+        key: '*'
+        pattern: 'modernizr(?:[-.](?:custom|latest))?(?:[-.]?(?P<version>[0-9.]+))?(?:\.min)?\.js'
+        weight: 70
+  - name: HTML5
+    category: Markup
+    rules:
+      - source: html
+        key: html
+        pattern: '(?i)<!doctype\s+html>'
+        weight: 60
+  - name: Google Hosted Libraries
+    category: CDN
+    rules:
+      - source: scripts
+        key: '*'
+        pattern: '(?:ajax\.googleapis\.com|googleapis\.com/ajax/libs)/'
+        weight: 70
+  - name: PHP
+    category: Runtime
+    rules:
+      - source: headers
+        key: x-powered-by
+        pattern: 'PHP/(?P<version>[0-9.]+)'
+        weight: 75
+      - source: cookies
+        key: PHPSESSID
+        pattern: '.+'
+        weight: 30
+      - source: url
+        key: url
+        pattern: '\.php(?:[?#]|$)'
+        weight: 25
+  - name: OpenResty
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'openresty(?:/(?P<version>[0-9.]+))?'
+        weight: 80
+  - name: LiteSpeed
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'LiteSpeed'
+        weight: 80
+  - name: Caddy
+    category: Web server
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Caddy'
+        weight: 80
+  - name: Cloudflare
+    category: CDN/WAF
+    rules:
+      - source: headers
+        key: server
+        pattern: 'cloudflare'
+        weight: 60
+      - source: headers
+        key: cf-ray
+        pattern: '.+'
+        weight: 40
+  - name: AWS CloudFront
+    category: CDN
+    rules:
+      - source: headers
+        key: x-amz-cf-id
+        pattern: '.+'
+        weight: 55
+      - source: headers
+        key: via
+        pattern: 'CloudFront'
+        weight: 45
+  - name: Varnish
+    category: Cache
+    rules:
+      - source: headers
+        key: via
+        pattern: 'varnish'
+        weight: 55
+      - source: headers
+        key: x-varnish
+        pattern: '.+'
+        weight: 45
+  - name: HAProxy
+    category: Proxy/load balancer
+    rules:
+      - source: headers
+        key: server
+        pattern: 'HAProxy'
+        weight: 80
+  - name: Node.js
+    category: Runtime
+    rules:
+      - source: headers
+        key: x-powered-by
+        pattern: 'Express'
+        weight: 45
+  - name: Express
+    category: Web framework
+    rules:
+      - source: headers
+        key: x-powered-by
+        pattern: 'Express'
+        weight: 75
+      - source: cookies
+        key: connect.sid
+        pattern: '.+'
+        weight: 35
+  - name: Next.js
+    category: Web framework
+    rules:
+      - source: headers
+        key: x-powered-by
+        pattern: 'Next\.js'
+        weight: 70
+      - source: html
+        key: html
+        pattern: '/_next/static/'
+        weight: 40
+  - name: React
+    category: JavaScript framework
+    rules:
+      - source: html
+        key: html
+        pattern: 'data-reactroot|__REACT_DEVTOOLS_GLOBAL_HOOK__'
+        weight: 65
+      - source: scripts
+        key: '*'
+        pattern: 'react(?:\.production\.min)?\.js'
+        weight: 45
+  - name: Vue.js
+    category: JavaScript framework
+    rules:
+      - source: scripts
+        key: '*'
+        pattern: 'vue(?:\.runtime)?(?:\.min)?\.js'
+        weight: 65
+      - source: html
+        key: html
+        pattern: 'data-v-[a-f0-9]{6,}'
+        weight: 45
+  - name: AngularJS
+    category: JavaScript framework
+    rules:
+      - source: html
+        key: html
+        pattern: 'ng-app(?:=|\s)|angular(?:\.min)?\.js'
+        weight: 75
+  - name: Laravel
+    category: Web framework
+    rules:
+      - source: cookies
+        key: laravel_session
+        pattern: '.+'
+        weight: 75
+      - source: cookies
+        key: XSRF-TOKEN
+        pattern: '.+'
+        weight: 25
+  - name: Django
+    category: Web framework
+    rules:
+      - source: cookies
+        key: csrftoken
+        pattern: '.+'
+        weight: 55
+      - source: cookies
+        key: sessionid
+        pattern: '.+'
+        weight: 35
+  - name: Ruby on Rails
+    category: Web framework
+    rules:
+      - source: headers
+        key: x-powered-by
+        pattern: 'Phusion Passenger'
+        weight: 55
+      - source: headers
+        key: x-runtime
+        pattern: '[0-9.]+'
+        weight: 35
+  - name: Drupal
+    category: CMS
+    rules:
+      - source: headers
+        key: x-generator
+        pattern: 'Drupal\s*(?P<version>[0-9.]+)?'
+        weight: 75
+      - source: html
+        key: html
+        pattern: '/sites/(?:default|all)/files/'
+        weight: 40
+  - name: Joomla
+    category: CMS
+    rules:
+      - source: html
+        key: html
+        pattern: 'content=["\x27]Joomla!?\s*(?P<version>[0-9.]+)?'
+        weight: 75
+      - source: html
+        key: html
+        pattern: '/media/system/js/'
+        weight: 35
+  - name: Magento
+    category: Ecommerce
+    rules:
+      - source: cookies
+        key: frontend
+        pattern: '.+'
+        weight: 45
+      - source: html
+        key: html
+        pattern: '(?:Mage\.Cookies|/skin/frontend/)'
+        weight: 65
+  - name: Shopify
+    category: Ecommerce
+    rules:
+      - source: headers
+        key: x-shopid
+        pattern: '.+'
+        weight: 55
+      - source: html
+        key: html
+        pattern: 'cdn\.shopify\.com|Shopify\.theme'
+        weight: 70
+  - name: WooCommerce
+    category: Ecommerce
+    rules:
+      - source: html
+        key: html
+        pattern: '/wp-content/plugins/woocommerce/'
+        weight: 80
+  - name: Ghost
+    category: CMS
+    rules:
+      - source: html
+        key: html
+        pattern: 'content=["\x27]Ghost\s*(?P<version>[0-9.]+)?'
+        weight: 75
+      - source: html
+        key: html
+        pattern: 'ghost-(?:url|api)'
+        weight: 35
+  - name: GitLab
+    category: Development platform
+    rules:
+      - source: headers
+        key: x-gitlab-meta
+        pattern: '.+'
+        weight: 75
+      - source: html
+        key: html
+        pattern: 'gon\.gitlab_url|GitLab Community Edition'
+        weight: 50
+  - name: Jenkins
+    category: CI/CD
+    rules:
+      - source: headers
+        key: x-jenkins
+        pattern: '(?P<version>[0-9.]+)'
+        weight: 75
+      - source: headers
+        key: x-hudson
+        pattern: '.+'
+        weight: 30
+  - name: Grafana
+    category: Monitoring
+    rules:
+      - source: html
+        key: html
+        pattern: 'Grafana(?:\s+v?(?P<version>[0-9.]+))?|grafanaBootData'
+        weight: 75
+  - name: Kibana
+    category: Analytics
+    rules:
+      - source: headers
+        key: kbn-name
+        pattern: '.+'
+        weight: 55
+      - source: headers
+        key: kbn-version
+        pattern: '(?P<version>[0-9.]+)'
+        weight: 55
+  - name: Prometheus
+    category: Monitoring
+    rules:
+      - source: html
+        key: html
+        pattern: '<title>Prometheus'
+        weight: 75
+  - name: Swagger UI
+    category: API documentation
+    rules:
+      - source: html
+        key: html
+        pattern: 'swagger-ui|SwaggerUIBundle'
+        weight: 75
+  - name: OpenAPI
+    category: API
+    rules:
+      - source: html
+        key: html
+        pattern: '["\x27]openapi["\x27]\s*:\s*["\x27]3\.'
+        weight: 70
+  - name: Google Analytics
+    category: Analytics
+    rules:
+      - source: html
+        key: html
+        pattern: 'google-analytics\.com/(?:analytics|ga)\.js|gtag\('
+        weight: 70
+  - name: Matomo
+    category: Analytics
+    rules:
+      - source: html
+        key: html
+        pattern: 'matomo\.js|piwik\.js'
+        weight: 70
+  - name: Font Awesome
+    category: UI library
+    rules:
+      - source: html
+        key: html
+        pattern: 'font-awesome(?:\.min)?\.css|fontawesome'
+        weight: 65
+  - name: Tailwind CSS
+    category: CSS framework
+    rules:
+      - source: html
+        key: html
+        pattern: 'tailwind(?:\.min)?\.css|cdn\.tailwindcss\.com'
+        weight: 65
+
