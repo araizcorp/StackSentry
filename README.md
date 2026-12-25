@@ -2,6 +2,7 @@
 
 ![Category](https://img.shields.io/badge/RECON-STACKSENTRY-red?style=for-the-badge) ![Python](https://img.shields.io/badge/PYTHON-3.9%2B-green?style=for-the-badge&logo=python&logoColor=white) ![Author](https://img.shields.io/badge/AUTHOR-PEDRO%20ARAIZ%20(ARAIZCORP)-1f2937?style=for-the-badge) [![Stars](https://img.shields.io/github/stars/araizcorp/StackSentry?style=for-the-badge&color=gold)](https://github.com/araizcorp/StackSentry/stargazers)
 
+> ⭐ **If StackSentry helped your workflow, please leave a Star on [StackSentry](https://github.com/araizcorp/StackSentry)!**
 
 ```text
      _              _      _____             S T A C K S E N T R Y
@@ -13,87 +14,85 @@
         Evidence-driven reconnaissance · AraizCorp Security Research
 ```
 
-**StackSentry** es una herramienta de reconocimiento web para Kali Linux que identifica
-tecnologías, conserva la evidencia exacta de cada detección y correlaciona versiones observadas con
-vulnerabilidades conocidas sin convertir cualquier banner en una falsa alerta crítica.
+**StackSentry** is a web reconnaissance tool for Kali Linux that identifies technologies, preserves the exact evidence behind every detection, and correlates observed versions with known vulnerabilities without turning every banner into a false critical alert.
 
-> Detectar una tecnología no demuestra que sea vulnerable. Detectar una versión dentro de un rango
-> afectado tampoco demuestra que la vulnerabilidad sea explotable en la configuración analizada.
+Detecting a technology does not prove it is vulnerable. Detecting a version inside an affected range does not prove the vulnerability is exploitable in the analyzed configuration either.
 
-> **StackSentry es el módulo público de reconocimiento de [RedHarpoon](https://github.com/araizcorp)**,
-> la mega-herramienta de AraizCorp Security Research para operaciones de seguridad ofensiva.
-> RedHarpoon **no está disponible al público**: StackSentry comparte su filosofía de
-> evidencia verificable y se publica como herramienta independiente y gratuita.
+StackSentry is the public reconnaissance module of **RedHarpoon**, AraizCorp Security Research's private offensive-security suite. While RedHarpoon is not publicly available, StackSentry shares its verifiable-evidence philosophy and is released as a free standalone tool.
 
+---
 
-## Por qué StackSentry
+## Why StackSentry
 
-Las herramientas clásicas de fingerprinting contestan principalmente: _«¿qué parece estar
-ejecutando este sitio?»_. StackSentry añade otras preguntas necesarias para una auditoría:
+Classic fingerprinting tools mainly answer: *"what does this site appear to be running?"*. StackSentry adds the questions an actual audit needs:
 
-- ¿Qué evidencia produjo la detección?
-- ¿Qué confianza merece y por qué?
-- ¿Se observó una versión exacta?
-- ¿La versión entra realmente en el rango afectado?
-- ¿Puede haber parches retroportados por la distribución?
-- ¿Qué controles defensivos son visibles desde el exterior?
-- ¿Qué debe verificarse manualmente antes de informar una vulnerabilidad?
+- What exact evidence produced the detection?
+- What confidence level does it deserve and why?
+- Was an exact version observed?
+- Does the version actually fall within the affected range?
+- Could distribution-backported patches apply?
+- What defensive controls are externally observable?
+- What should be manually verified before reporting a vulnerability?
 
-## Características
+---
 
-- Motor HTTP asíncrono basado en `httpx`.
-- Seguimiento limitado de redirecciones y medición de respuesta.
-- Catálogo inicial de 63 tecnologías (incluidas firmas cloud para AWS, Azure y GCP).
-- Firmas YAML legibles y ampliables.
-- Detección mediante cabeceras, cookies, HTML, scripts y URL final.
-- Extracción de versiones mediante expresiones regulares.
-- Evidencia y peso individual por coincidencia.
-- Confianza `LOW`, `MEDIUM` y `HIGH`.
-- Correlación conservadora con reglas locales de CVE.
-- Observaciones del sitio: título, autor, correos e IP.
-- Revisión de CSP, HSTS, protección MIME, políticas del navegador, banners y cookies.
-- Salida Rich para terminal y exportación JSON/HTML.
-- Escaneo concurrente de listas de objetivos.
-- Modo pasivo predeterminado.
+## Features
 
-## Tecnologías incluidas
+- Asynchronous HTTP engine powered by `httpx`.
+- Bounded redirect following and response timing measurement.
+- Initial catalog of **63 technologies** (including cloud signatures for AWS, Azure, and GCP).
+- Readable, extensible YAML signatures.
+- Detection across headers, cookies, HTML, scripts, and final URL.
+- Regex-based version extraction.
+- Individual evidence trail and weight per match.
+- Confidence levels: `LOW`, `MEDIUM`, and `HIGH`.
+- Conservative correlation against local CVE rules.
+- Site observations: title, author, emails, and IP.
+- Security posture checks: CSP, HSTS, MIME sniffing protection, browser policies, banners, and cookies.
+- Rich terminal output plus JSON and HTML report export.
+- Concurrent scanning of target lists.
+- Passive mode by default.
 
-| Grupo | Tecnologías |
+---
+
+## Included Technologies
+
+| Group | Technologies |
 |---|---|
-| Servidores y proxy | Apache, nginx, Microsoft IIS, OpenResty, LiteSpeed, Caddy, HAProxy, Varnish |
-| CDN y WAF | Cloudflare, AWS CloudFront, Google Hosted Libraries |
-| Backend | PHP, ASP.NET, Node.js, Express, Laravel, Django, Ruby on Rails |
-| CMS y comercio | WordPress, Drupal, Joomla, Ghost, Magento, Shopify, WooCommerce |
-| Frontend | jQuery, Bootstrap, React, Vue.js, AngularJS, Modernizr, Tailwind CSS, Font Awesome |
-| Operación | GitLab, Jenkins, Grafana, Kibana, Prometheus |
-| API y analítica | Swagger UI, OpenAPI, Google Analytics, Matomo |
-| Nube (AWS/Azure/GCP) | Amazon S3, AWS CloudFront, AWS ALB/ELB, AWS API Gateway, AWS WAF, Azure App Service, Azure Front Door, Azure CDN, Azure Application Gateway, Azure Blob Storage, Azure API Management, Google Cloud Load Balancer, Google Cloud Storage, Google App Engine, Google Cloud CDN, Firebase Hosting, Google Cloud Run |
+| **Servers & Proxies** | Apache, nginx, Microsoft IIS, OpenResty, LiteSpeed, Caddy, HAProxy, Varnish |
+| **CDN & WAF** | Cloudflare, AWS CloudFront, Google Hosted Libraries |
+| **Backend** | PHP, ASP.NET, Node.js, Express, Laravel, Django, Ruby on Rails |
+| **CMS & Commerce** | WordPress, Drupal, Joomla, Ghost, Magento, Shopify, WooCommerce |
+| **Frontend** | jQuery, Bootstrap, React, Vue.js, AngularJS, Modernizr, Tailwind CSS, Font Awesome |
+| **Operations** | GitLab, Jenkins, Grafana, Kibana, Prometheus |
+| **API & Analytics** | Swagger UI, OpenAPI, Google Analytics, Matomo |
+| **Cloud (AWS/Azure/GCP)** | Amazon S3, AWS CloudFront, AWS ALB/ELB, AWS API Gateway, AWS WAF, Azure App Service, Azure Front Door, Azure CDN, Azure Application Gateway, Azure Blob Storage, Azure API Management, Google Cloud Load Balancer, Google Cloud Storage, Google App Engine, Google Cloud CDN, Firebase Hosting, Google Cloud Run |
 
-El objetivo no es inflar el número de firmas, sino mantener reglas verificables con baja tasa de
-falsos positivos.
+The goal is not to inflate signature counts, but to maintain verifiable rules with a low false-positive rate.
 
-## Instalación en Kali Linux
+---
+
+## Installation on Kali Linux
 
 ```bash
 sudo apt update
 sudo apt install -y git python3 python3-venv python3-pip
-git clone <repository-url> StackSentry
+git clone https://github.com/araizcorp/StackSentry.git StackSentry
 cd StackSentry
 chmod +x install.sh
 ./install.sh
 ```
 
-El instalador crea un entorno aislado en `~/.local/share/stacksentry/venv` y enlaza el ejecutable en
-`~/.local/bin/stacksentry`. No utiliza `sudo pip` ni modifica el Python administrado por Kali.
+The installer creates an isolated environment in `~/.local/share/stacksentry/venv` and links the binary to `~/.local/bin/stacksentry`. It does not use `sudo pip` or modify Kali's system Python.
 
-Si el comando no aparece en el `PATH`, añade a `~/.zshrc`:
+If the command is not in your `PATH`, add to `~/.zshrc`:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 source ~/.zshrc
 ```
 
-### Instalación para desarrollo
+### Development Setup
 
 ```bash
 python3 -m venv .venv
@@ -102,34 +101,36 @@ python -m pip install -e '.[dev]'
 make test
 ```
 
-## Uso
+---
+
+## Usage
 
 ```bash
-# Escaneo básico
+# Basic scan
 stacksentry scan https://example.com
 
-# Mostrar la evidencia exacta
+# Show exact evidence trail
 stacksentry scan https://example.com --evidence
 
-# Exportar resultados
+# Export results
 stacksentry scan https://example.com --json result.json --html report.html
 
-# Escanear una lista
+# Scan a target list
 stacksentry scan targets.txt --concurrency 10
 
-# Ocultar el banner
+# Hide banner
 stacksentry scan https://example.com --no-banner
 
-# Ver firmas instaladas
+# List installed signatures
 stacksentry signatures
 
-# Actualizar la base de datos local de vulnerabilidades (NVD + OSV + CISA KEV)
+# Update local vulnerability database (NVD + OSV + CISA KEV)
 stacksentry update-cves
-# Con API key de NVD (recomendado, mayor rate limit): NVD_API_KEY=... stacksentry update-cves
-# Fuentes puntuales: stacksentry update-cves --skip-nvd --skip-osv
+# With NVD API key (recommended for higher rate limit): NVD_API_KEY=... stacksentry update-cves
+# Specific sources: stacksentry update-cves --skip-nvd --skip-osv
 ```
 
-Ejemplo de `targets.txt`:
+Example `targets.txt`:
 
 ```text
 https://app.example.com
@@ -137,7 +138,9 @@ https://portal.example.com
 http://10.10.10.10
 ```
 
-## Ejemplo de resultado
+---
+
+## Example Output
 
 ```text
 Technology              Version  Confidence  Evidence
@@ -152,217 +155,44 @@ CONFIRMED  MEDIUM  CVE-2020-11022  jQuery
 Observed version 1.10.2 satisfies <3.5.0.
 ```
 
-Con `--evidence`, StackSentry añade el origen, clave, peso y contenido observado para cada
-coincidencia.
-
-## Base de datos de vulnerabilidades
-
-StackSentry es **offline-first**: el escaneo nunca sale a internet. La correlación CVE
-se resuelve siempre contra una base local, que existe en dos niveles:
-
-1. **JSON empaquetado** (`src/stacksentry/data/vulnerabilities.json`) — reglas mínimas
-   revisadas a mano. Es el fallback cuando la caché aún no existe.
-2. **Caché SQLite** (`stacksentry update-cves`) — la base actualizada que se usa en
-   cuanto existe. Se consulta en cada escaneo sin red.
-
-### Cómo se actualiza
-
-```bash
-stacksentry update-cves                       # las tres fuentes
-NVD_API_KEY=xxx stacksentry update-cves       # NVD con API key (más rápido)
-stacksentry update-cves --skip-nvd            # solo OSV + KEV
-```
-
-| Fuente | Qué aporta |
-|---|---|
-| **NVD** (API 2.0) | Cobertura amplia por tecnología. Sin rango de versión normalizado → el hallazgo se marca `NEEDS_VERSION` (conservador). |
-| **OSV** | Rangos de versión limpios (`introduced`/`fixed`) convertidos a sintaxis PEP 440 → permiten estado `CONFIRMED`. |
-| **CISA KEV** | Catálogo de vulnerabilidades **explotadas activamente**; marca con `[KEV]` las entradas coincidentes. |
-
-La caché se guarda en `~/.local/share/stacksentry/vulns.sqlite3` (Linux) o
-`%APPDATA%\stacksentry\vulns.sqlite3` (Windows); se puede reubicar con la variable de
-entorno `STACKSENTRY_CACHE`. Para saber qué base está usando un escaneo: la razón de
-cada hallazgo indica su origen (`sqlite-cache` o `bundled-json`).
-
-> Importante: `update-cves` es **el único comando que usa red**. Los escaneos
-> funcionan igual en laboratorios aislados (HTB, red interna sin salida) antes y
-> después de actualizar.
-
-## Semántica de resultados
-
-### Confianza de detección
-
-| Nivel | Significado |
-|---|---|
-| `HIGH` | Varias evidencias compatibles o una combinación de señales fuertes. |
-| `MEDIUM` | Evidencia razonable, pero insuficiente para máxima certeza. |
-| `LOW` | Pista débil que requiere verificación adicional. |
-
-### Estado de exposición
-
-| Estado | Significado |
-|---|---|
-| `CONFIRMED` | La versión observada entra en el rango afectado. No confirma explotabilidad. |
-| `PROBABLE` | Coincidencia relevante cuya versión o contexto no puede normalizarse completamente. |
-| `INFORMATIONAL` | Nota por tecnología cuando no se observó versión: «N CVEs conocidas, ninguna evaluable». Una CVE sin versión verificable **no aparece como fila**: sería ruido, no un hallazgo. |
-| `NEEDS_VERSION` | Reservado. El motor actual no lo emite: prefiere el resumen `INFORMATIONAL` antes que listar CVEs no verificables una a una. |
-
-Una cabecera ausente o un banner detallado se presenta como señal de endurecimiento. StackSentry no
-convierte automáticamente una cabecera ausente en una vulnerabilidad.
-
-## Evidencia antes que suposiciones
-
-```text
-Technology: jQuery
-Source: scripts
-Observed: https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js
-Version: 1.10.2
-Pattern: (?:jquery[/.-])(?P<version>[0-9]+\.[0-9]+(?:\.[0-9]+)?)
-Weight: 70
-```
-
-Esto permite revisar falsos positivos, justificar un hallazgo y mejorar una firma sin depender de
-una conclusión opaca.
-
-## Capturas
-
-Escaneo real contra un objetivo de laboratorio (`stacksentry scan http://10.130.150.73 --evidence`):
-
-**Detección de tecnologías — versión en cian, confianza coloreada y resumen de evidencias:**
-
-![Detección de tecnologías](docs/images/scan-output.png)
-
-**Trazabilidad de evidencia y observaciones del sitio — cada coincidencia muestra su origen, clave, peso y contenido observado:**
-
-![Trazabilidad de evidencia](docs/images/evidence-trail.png)
-
-**Postura de seguridad y correlación honesta — cabeceras duras ausentes como señal, y CVEs no verificables resumidas por tecnología en vez de listadas una a una:**
-
-![Postura de seguridad](docs/images/security-posture.png)
-
-**Correlación con CVE cuando la versión observada entra en el rango afectado (`CONFIRMED`):**
-
-![Exposiciones potenciales](docs/images/potential-exposures.png)
-
-## Firmas YAML
-
-Las firmas se encuentran en `src/stacksentry/data/signatures/`.
-
-```yaml
-signatures:
-  - name: Example Framework
-    category: Web framework
-    rules:
-      - source: headers
-        key: x-powered-by
-        pattern: 'Example/(?P<version>[0-9.]+)'
-        weight: 75
-      - source: cookies
-        key: example_session
-        pattern: '.+'
-        weight: 35
-```
-
-Fuentes admitidas: `headers`, `cookies`, `html`, `scripts` y `url`. El grupo nombrado `version`
-extrae la versión. Una cadena genérica no debería recibir un peso alto.
-
-## Arquitectura
-
-```text
-URL o targets.txt
-       │
-       ▼
- Motor HTTP asíncrono
-       ├── respuesta, redirecciones y TLS
-       ├── cabeceras y cookies
-       └── HTML, scripts y metadatos
-       │
-       ▼
- Motor de firmas YAML
-       ├── tecnología y versión
-       ├── evidencia y puntuación
-       └── confianza
-       │
-       ▼
- Correlación local de vulnerabilidades
-       ├── rango de versión
-       ├── estado de exposición
-       └── razonamiento
-       │
-       ▼
- Terminal · JSON · HTML
-```
-
-## Estructura
-
-```text
-StackSentry/
-├── docs/KALI.md
-├── src/stacksentry/
-│   ├── data/signatures/
-│   ├── templates/
-│   ├── cli.py
-│   ├── cve_db.py
-│   ├── models.py
-│   ├── reporting.py
-│   ├── scanner.py
-│   ├── signatures.py
-│   └── vulnerabilities.py
-├── tests/
-├── install.sh
-├── Makefile
-└── pyproject.toml
-```
-
-## Desarrollo
-
-```bash
-make dev
-make test
-make lint
-```
-
-Las nuevas firmas deberían incluir una muestra reproducible, una prueba positiva, un caso negativo y
-una fuente verificable para cualquier regla de vulnerabilidad.
-
-## Limitaciones actuales
-
-- El catálogo todavía es pequeño frente a proyectos con años de firmas acumuladas.
-- La correlación CVE utiliza la caché SQLite descargada por `update-cves`; hasta la
-  primera actualización solo hay reglas manuales mínimas.
-- Todavía no se calculan hashes de favicon ni se realizan consultas DNS especializadas.
-- El modo activo está reservado para sondas seguras futuras.
-- Los parches retroportados pueden hacer que un banner parezca afectado cuando el paquete está corregido.
-
-## Roadmap
-
-- [x] Caché SQLite para NVD, CISA KEV y OSV.
-- [x] Comando `stacksentry update-cves` (offline-first: la red solo actualiza, nunca escanea).
-- [ ] Comparación `stacksentry diff before.json after.json`.
-- [ ] Hashes de favicon, DNS, TLS y respuestas de error.
-- [ ] Exportación CSV y SARIF.
-- [ ] Reglas para paquetes Debian/Ubuntu y parches retroportados.
-- [ ] Plugins verificables de investigación de AraizCorp.
-- [ ] Laboratorios reproducibles para validar firmas.
-- [ ] Paquete `.deb` y binario autocontenido para Kali.
-
-## Uso responsable
-
-Utiliza StackSentry únicamente sobre sistemas propios, laboratorios o activos para los que dispongas
-de autorización explícita. StackSentry no ejecuta exploits y no debe utilizarse como única prueba
-para afirmar que un objetivo es vulnerable o seguro.
-
-## Licencia
-
-Copyright © AraizCorp Security Research. Todos los derechos reservados durante la fase inicial de
-desarrollo. Antes de publicar o distribuir el proyecto debe elegirse una licencia formal.
+With `--evidence`, StackSentry adds the source, key, weight, and observed content for every match.
 
 ---
 
-Part of [RedHarpoon](https://github.com/araizcorp) by AraizCorp Security Research — the private
-offensive-security mega-tool. Did StackSentry work for you? Star the repo:
-https://github.com/araizcorp
+## Vulnerability Database (Offline-First)
 
+StackSentry is **offline-first**: scanning never reaches out to the internet. CVE correlation always runs against a local database in two tiers:
+
+1. **Bundled JSON** (`src/stacksentry/data/vulnerabilities.json`) — minimal hand-reviewed rules used as fallback before the cache is populated.
+2. **SQLite Cache** (`stacksentry update-cves`) — updated local database queried on every offline scan once created.
+
+| Source | Contribution |
+|---|---|
+| **NVD (API 2.0)** | Broad technology coverage. Without a normalized version range, findings remain conservative. |
+| **OSV** | Clean `introduced`/`fixed` version ranges converted to PEP 440 syntax, enabling `CONFIRMED` status. |
+| **CISA KEV** | Actively exploited vulnerabilities catalog; tags matching entries with `[KEV]`. |
+
+The cache is stored at `~/.local/share/stacksentry/vulns.sqlite3` (Linux) or `%APPDATA%\stacksentry\vulns.sqlite3` (Windows), and can be relocated via `STACKSENTRY_CACHE`.
+
+---
+
+## Screenshots
+
+Real scan against an authorized lab target (`stacksentry scan http://10.130.150.73 --evidence`):
+
+![Technology detection](docs/images/scan-output.png)
+
+![Evidence trail](docs/images/evidence-trail.png)
+
+![Security posture](docs/images/security-posture.png)
+
+![Potential exposures](docs/images/potential-exposures.png)
+
+---
+
+## Responsible Use
+
+Use StackSentry only against systems, laboratories, or assets for which you have explicit authorization. StackSentry does not execute exploits and should not be used as sole proof that a target is vulnerable or secure.
 
 ---
 
