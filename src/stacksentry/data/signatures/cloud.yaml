@@ -1,0 +1,240 @@
+signatures:
+  # ---------------------------------------------------------------------------
+  # Amazon Web Services
+  # ---------------------------------------------------------------------------
+  - name: Amazon S3
+    category: Cloud storage
+    rules:
+      - source: headers
+        key: server
+        pattern: 'AmazonS3'
+        weight: 80
+      - source: headers
+        key: x-amz-request-id
+        pattern: '.+'
+        weight: 70
+      - source: headers
+        key: x-amz-id-2
+        pattern: '.+'
+        weight: 70
+      - source: url
+        key: url
+        pattern: '(?:[a-z0-9.-]+\.)?s3[.-][a-z0-9-]+\.amazonaws\.com'
+        weight: 60
+      - source: url
+        key: url
+        pattern: 's3\.website[.-][a-z0-9-]+\.amazonaws\.com'
+        weight: 65
+  - name: AWS CloudFront
+    category: CDN
+    rules:
+      - source: headers
+        key: server
+        pattern: 'CloudFront'
+        weight: 75
+      - source: headers
+        key: via
+        pattern: 'CloudFront'
+        weight: 65
+      - source: headers
+        key: x-amz-cf-pop
+        pattern: '.+'
+        weight: 70
+      - source: headers
+        key: x-amz-cf-id
+        pattern: '.+'
+        weight: 70
+  - name: AWS Application Load Balancer
+    category: Load balancer
+    rules:
+      - source: headers
+        key: server
+        pattern: 'awselb/(?P<version>[0-9.]+)'
+        weight: 80
+      - source: cookies
+        key: AWSALB
+        pattern: '.+'
+        weight: 70
+      - source: cookies
+        key: AWSALBCORS
+        pattern: '.+'
+        weight: 70
+  - name: AWS Classic Load Balancer
+    category: Load balancer
+    rules:
+      - source: cookies
+        key: AWSELB
+        pattern: '.+'
+        weight: 75
+  - name: AWS API Gateway
+    category: API gateway
+    rules:
+      - source: headers
+        key: x-amzn-requestid
+        pattern: '.+'
+        weight: 70
+      - source: headers
+        key: x-amz-apigw-id
+        pattern: '.+'
+        weight: 75
+      - source: headers
+        key: x-amzn-errortype
+        pattern: '.+'
+        weight: 60
+  - name: AWS WAF
+    category: WAF
+    rules:
+      - source: headers
+        key: x-amzn-waf-action
+        pattern: '.+'
+        weight: 75
+      - source: html
+        key: html
+        pattern: 'awswaf'
+        weight: 50
+  # ---------------------------------------------------------------------------
+  # Microsoft Azure
+  # ---------------------------------------------------------------------------
+  - name: Azure App Service
+    category: Cloud platform
+    rules:
+      - source: cookies
+        key: ARRAffinity
+        pattern: '.+'
+        weight: 75
+      - source: cookies
+        key: ARRAffinitySameSite
+        pattern: '.+'
+        weight: 75
+  - name: Azure Front Door
+    category: CDN
+    rules:
+      - source: headers
+        key: x-azure-ref
+        pattern: '.+'
+        weight: 80
+  - name: Azure CDN
+    category: CDN
+    rules:
+      - source: headers
+        key: x-msedge-ref
+        pattern: '.+'
+        weight: 75
+      - source: headers
+        key: via
+        pattern: 'Azure'
+        weight: 60
+  - name: Azure Application Gateway
+    category: Load balancer
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Microsoft-Azure-Application-Gateway(?:/(?P<version>[0-9.]+))?'
+        weight: 85
+  - name: Azure Blob Storage
+    category: Cloud storage
+    rules:
+      - source: headers
+        key: x-ms-request-id
+        pattern: '.+'
+        weight: 70
+      - source: headers
+        key: x-ms-version
+        pattern: '(?P<version>[0-9-]+)'
+        weight: 70
+      - source: headers
+        key: server
+        pattern: 'Windows-Azure-Blob/(?P<version>[0-9.]+)'
+        weight: 80
+      - source: url
+        key: url
+        pattern: '[a-z0-9.-]+\.blob\.core\.windows\.net'
+        weight: 65
+  - name: Azure API Management
+    category: API gateway
+    rules:
+      - source: headers
+        key: ocp-apim-trace-id
+        pattern: '.+'
+        weight: 80
+      - source: headers
+        key: ocp-apim-gateway-region
+        pattern: '.+'
+        weight: 75
+  # ---------------------------------------------------------------------------
+  # Google Cloud Platform
+  # ---------------------------------------------------------------------------
+  - name: Google Cloud Load Balancer
+    category: Load balancer
+    rules:
+      - source: headers
+        key: via
+        pattern: 'google'
+        weight: 70
+      - source: headers
+        key: server
+        pattern: 'Google Frontend'
+        weight: 70
+  - name: Google Cloud Storage
+    category: Cloud storage
+    rules:
+      - source: headers
+        key: x-goog-generation
+        pattern: '.+'
+        weight: 70
+      - source: headers
+        key: x-goog-metageneration
+        pattern: '.+'
+        weight: 70
+      - source: url
+        key: url
+        pattern: 'storage\.googleapis\.com'
+        weight: 65
+      - source: url
+        key: url
+        pattern: '[a-z0-9.-]+\.storage\.googleapis\.com'
+        weight: 65
+      - source: url
+        key: url
+        pattern: '[a-z0-9.-]+\.storage\.download\.googleapis\.com'
+        weight: 65
+  - name: Google App Engine
+    category: Cloud platform
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Google Frontend'
+        weight: 45
+      - source: url
+        key: url
+        pattern: '[a-z0-9-]+(?:-[a-z0-9-]+)*\.(?:r\.)?appspot\.com'
+        weight: 75
+  - name: Google Cloud CDN
+    category: CDN
+    rules:
+      - source: headers
+        key: via
+        pattern: '1\.1 google'
+        weight: 65
+      - source: headers
+        key: x-goog-storage-class
+        pattern: '.+'
+        weight: 60
+  - name: Firebase Hosting
+    category: Cloud platform
+    rules:
+      - source: url
+        key: url
+        pattern: '[a-z0-9-]+\.(?:firebaseapp\.com|web\.app)'
+        weight: 75
+  - name: Google Cloud Run
+    category: Cloud platform
+    rules:
+      - source: headers
+        key: server
+        pattern: 'Google Frontend'
+        weight: 40
+      - source: headers
+        key: x-cloud-trace-context
+        pattern: '.+'
+        weight: 70
