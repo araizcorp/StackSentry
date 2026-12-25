@@ -1,0 +1,51 @@
+[
+  {
+    "identifier": "CVE-2020-11022",
+    "technology": "jQuery",
+    "affected": "<3.5.0",
+    "severity": "MEDIUM",
+    "summary": "HTML passed to certain jQuery DOM manipulation methods may execute untrusted code.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2020-11022"
+  },
+  {
+    "identifier": "CVE-2020-11023",
+    "technology": "jQuery",
+    "affected": ">=1.0,<3.5.0",
+    "severity": "MEDIUM",
+    "summary": "Passing untrusted HTML containing option elements to jQuery DOM manipulation methods may execute code.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2020-11023"
+  },
+  {
+    "identifier": "CVE-2018-14040",
+    "technology": "Bootstrap",
+    "affected": ">=3.0.0,<4.1.2",
+    "severity": "MEDIUM",
+    "summary": "The collapse component is affected by cross-site scripting through crafted data-parent attributes.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2018-14040"
+  },
+  {
+    "identifier": "CVE-2018-14041",
+    "technology": "Bootstrap",
+    "affected": ">=3.0.0,<4.1.2",
+    "severity": "MEDIUM",
+    "summary": "The data-target attribute can permit cross-site scripting in affected Bootstrap releases.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2018-14041"
+  },
+  {
+    "identifier": "CVE-2018-14042",
+    "technology": "Bootstrap",
+    "affected": ">=3.0.0,<4.1.2",
+    "severity": "MEDIUM",
+    "summary": "The data-container property of tooltip can permit cross-site scripting.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2018-14042"
+  },
+  {
+    "identifier": "CVE-2019-8331",
+    "technology": "Bootstrap",
+    "affected": ">=3.0.0,<3.4.1",
+    "severity": "MEDIUM",
+    "summary": "The tooltip and popover data-template attributes can permit cross-site scripting.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+  }
+]
+
