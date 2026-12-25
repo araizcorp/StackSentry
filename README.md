@@ -38,6 +38,11 @@ Classic fingerprinting tools mainly answer: *"what does this site appear to be r
 
 ## Features
 
+### Security Posture & Headers
+
+![Security posture](docs/images/security-posture.png)
+
+
 - Asynchronous HTTP engine powered by `httpx`.
 - Bounded redirect following and response timing measurement.
 - Initial catalog of **63 technologies** (including cloud signatures for AWS, Azure, and GCP).
@@ -142,6 +147,9 @@ http://10.10.10.10
 
 ## Example Output
 
+![Technology detection](docs/images/scan-output.png)
+
+
 ```text
 Technology              Version  Confidence  Evidence
 Apache HTTP Server      2.4.41   HIGH        2
@@ -155,11 +163,16 @@ CONFIRMED  MEDIUM  CVE-2020-11022  jQuery
 Observed version 1.10.2 satisfies <3.5.0.
 ```
 
-With `--evidence`, StackSentry adds the source, key, weight, and observed content for every match.
+With `--evidence`, StackSentry adds the source, key, weight, and observed content for every match:
+
+![Evidence trail](docs/images/evidence-trail.png)
 
 ---
 
 ## Vulnerability Database (Offline-First)
+
+![Potential exposures](docs/images/potential-exposures.png)
+
 
 StackSentry is **offline-first**: scanning never reaches out to the internet. CVE correlation always runs against a local database in two tiers:
 
@@ -173,21 +186,6 @@ StackSentry is **offline-first**: scanning never reaches out to the internet. CV
 | **CISA KEV** | Actively exploited vulnerabilities catalog; tags matching entries with `[KEV]`. |
 
 The cache is stored at `~/.local/share/stacksentry/vulns.sqlite3` (Linux) or `%APPDATA%\stacksentry\vulns.sqlite3` (Windows), and can be relocated via `STACKSENTRY_CACHE`.
-
----
-
-## Screenshots
-
-Real scan against an authorized lab target (`stacksentry scan http://10.130.150.73 --evidence`):
-
-![Technology detection](docs/images/scan-output.png)
-
-![Evidence trail](docs/images/evidence-trail.png)
-
-![Security posture](docs/images/security-posture.png)
-
-![Potential exposures](docs/images/potential-exposures.png)
-
 ---
 
 ## Responsible Use
